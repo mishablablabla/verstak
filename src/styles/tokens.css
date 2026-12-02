@@ -1,0 +1,64 @@
+/* Design tokens «Верстак». Усі значення — тут; компоненти беруть тільки змінні. */
+:root {
+  /* Поверхні — тепла «папірова» нейтраль */
+  --vk-paper: #f3efe4;
+  --vk-paper-raised: #faf7ef;
+  --vk-paper-sunken: #e8e2d2;
+
+  /* Текст і лінії (контраст з --vk-paper: ink 15:1, ink-2 8:1, ink-3 5:1) */
+  --vk-ink: #1a1916;
+  --vk-ink-2: #4a463d;
+  --vk-ink-3: #6b665a;
+  --vk-line: #1a1916;
+  --vk-line-soft: #cfc7b2;
+
+  /* Primary — випалений оранж (білий текст на ньому 5.9:1) */
+  --vk-accent: #b93c0b;
+  --vk-accent-hover: #8f2e08;
+  --vk-accent-soft: #f6dccb;
+
+  /* Secondary — «сукно», темно-зелений */
+  --vk-secondary: #1f4d3a;
+  --vk-secondary-hover: #163a2b;
+
+  /* Семантичні */
+  --vk-success: #1f6b3a;
+  --vk-success-soft: #d9ead9;
+  --vk-warning: #7a4f00;
+  --vk-warning-soft: #f7e7bf;
+  --vk-error: #a3201a;
+  --vk-error-soft: #f5d9d6;
+  --vk-info: #1f4e79;
+  --vk-info-soft: #d9e6f2;
+
+  /* Типографіка */
+  --vk-font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --vk-font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vk-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --vk-text-h1: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  --vk-text-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --vk-text-h3: 1.375rem;
+  --vk-text-body: 1rem;
+  --vk-text-small: 0.875rem;
+  --vk-text-caption: 0.75rem;
+
+  /* Простір (крок 4px) */
+  --vk-space-1: 0.25rem;
+  --vk-space-2: 0.5rem;
+  --vk-space-3: 0.75rem;
+  --vk-space-4: 1rem;
+  --vk-space-5: 1.5rem;
+  --vk-space-6: 2rem;
+  --vk-space-7: 3rem;
+  --vk-space-8: 4.5rem;
+
+  /* Форма: майже прямі кути, тонкі лінії, без тіней і градієнтів */
+  --vk-radius: 2px;
+  --vk-border: 1.5px;
+  --vk-focus: 3px solid var(--vk-ink);
+  --vk-focus-offset: 3px;
+  --vk-tap: 44px;
+
+  --vk-container: 72rem;
+}

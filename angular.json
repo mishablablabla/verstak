@@ -1,0 +1,145 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "verstak": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-400.css",
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-500.css",
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-600.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-400.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-500.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-600.css",
+              "node_modules/@fontsource/ibm-plex-mono/cyrillic-400.css",
+              "node_modules/@fontsource/ibm-plex-mono/cyrillic-500.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-400.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-500.css",
+              "node_modules/@fontsource/source-serif-4/cyrillic-600.css",
+              "node_modules/@fontsource/source-serif-4/cyrillic-700.css",
+              "node_modules/@fontsource/source-serif-4/latin-600.css",
+              "node_modules/@fontsource/source-serif-4/latin-700.css",
+              "src/styles/tokens.css",
+              "src/styles.scss"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "verstak:build:production"
+            },
+            "development": {
+              "buildTarget": "verstak:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        },
+        "storybook": {
+          "builder": "@storybook/angular-vite:start-storybook",
+          "options": {
+            "configDir": ".storybook",
+            "browserTarget": "verstak:build",
+            "port": 6006,
+            "styles": [
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-400.css",
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-500.css",
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-600.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-400.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-500.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-600.css",
+              "node_modules/@fontsource/ibm-plex-mono/cyrillic-400.css",
+              "node_modules/@fontsource/ibm-plex-mono/cyrillic-500.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-400.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-500.css",
+              "node_modules/@fontsource/source-serif-4/cyrillic-600.css",
+              "node_modules/@fontsource/source-serif-4/cyrillic-700.css",
+              "node_modules/@fontsource/source-serif-4/latin-600.css",
+              "node_modules/@fontsource/source-serif-4/latin-700.css",
+              "src/styles/tokens.css",
+              "src/styles.scss"
+            ]
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular-vite:build-storybook",
+          "options": {
+            "configDir": ".storybook",
+            "browserTarget": "verstak:build",
+            "outputDir": "storybook-static",
+            "styles": [
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-400.css",
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-500.css",
+              "node_modules/@fontsource/ibm-plex-sans/cyrillic-600.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-400.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-500.css",
+              "node_modules/@fontsource/ibm-plex-sans/latin-600.css",
+              "node_modules/@fontsource/ibm-plex-mono/cyrillic-400.css",
+              "node_modules/@fontsource/ibm-plex-mono/cyrillic-500.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-400.css",
+              "node_modules/@fontsource/ibm-plex-mono/latin-500.css",
+              "node_modules/@fontsource/source-serif-4/cyrillic-600.css",
+              "node_modules/@fontsource/source-serif-4/cyrillic-700.css",
+              "node_modules/@fontsource/source-serif-4/latin-600.css",
+              "node_modules/@fontsource/source-serif-4/latin-700.css",
+              "src/styles/tokens.css",
+              "src/styles.scss"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

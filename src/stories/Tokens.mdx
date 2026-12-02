@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Основи/Токени" />
+
+# Design tokens «Верстак»
+
+Усі кольори, шрифти й відступи живуть у `src/styles/tokens.css` як CSS-змінні. Компоненти звертаються лише до змінних — жодних «магічних» значень.
+
+## Кольори
+
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(150px,1fr))',gap:12}}>
+{[
+['paper','#f3efe4','Фон'],['paper-raised','#faf7ef','Піднята поверхня'],['paper-sunken','#e8e2d2','Втоплена поверхня'],
+['ink','#1a1916','Текст, лінії'],['ink-2','#4a463d','Другорядний текст'],['ink-3','#6b665a','Підказки'],
+['accent','#b93c0b','Primary'],['secondary','#1f4d3a','Secondary'],
+['success','#1f6b3a','Success'],['warning','#7a4f00','Warning'],['error','#a3201a','Error'],['info','#1f4e79','Info'],
+].map(([n,c,d]) => (
+  <div key={n} style={{border:'1.5px solid #1a1916',background:'#faf7ef'}}>
+    <div style={{height:56,background:c}} />
+    <div style={{padding:8,fontSize:13}}><b>--vk-{n}</b><br/>{c}<br/>{d}</div>
+  </div>
+))}
+</div>
+
+Контраст основного тексту `ink` на `paper` — 15:1, `ink-2` — 8:1, `ink-3` — 5:1, білий на `accent` — 5,9:1. Усе вище WCAG AA (4,5:1).
+
+## Типографіка
+
+<div style={{display:'grid',gap:8}}>
+<div style={{fontFamily:'var(--vk-font-serif)',fontWeight:700,fontSize:56,lineHeight:1.1}}>H1 Верстак</div>
+<div style={{fontFamily:'var(--vk-font-serif)',fontWeight:700,fontSize:40,lineHeight:1.1}}>H2 Практикуми</div>
+<div style={{fontFamily:'var(--vk-font-serif)',fontWeight:700,fontSize:22}}>H3 Крок за кроком</div>
+<div style={{fontFamily:'var(--vk-font-sans)',fontSize:16}}>Body — IBM Plex Sans 16/1,6. Основний текст інтерфейсу.</div>
+<div style={{fontFamily:'var(--vk-font-mono)',fontSize:12,textTransform:'uppercase',letterSpacing:'0.08em'}}>Caption — IBM Plex Mono 12</div>
+</div>
+
+## Форма
+
+Кути — 2 px, лінії — 1,5 px, тіней і градієнтів немає. Мінімальна зона дотику — 44 px.
