@@ -29,6 +29,7 @@ type Filter = 'Усі' | 'Старт' | 'Середній' | 'Просунути
       <p class="count" aria-live="polite">Знайдено: {{ shown().length }}</p>
 
       @if (shown().length) {
+        <h2 class="vk-visually-hidden">Список практикумів</h2>
         <ul class="grid">
           @for (c of shown(); track c.slug) {
             <li>
