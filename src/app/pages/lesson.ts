@@ -14,7 +14,7 @@ type Result = { ok: boolean } | null;
     @if (course(); as c) {
       @if (step(); as s) {
         <div class="vk-container page">
-          <nav aria-label="Навігація хлібними крихтами" class="crumbs"><a [routerLink]="['/kursy', c.slug]">← {{ c.title }}</a></nav>
+          <nav aria-label="Навігація хлібними крихтами" class="crumbs"><a class="vk-link" [routerLink]="['/kursy', c.slug]">← {{ c.title }}</a></nav>
           <vk-progress [label]="'Крок ' + num() + ' з ' + c.steps.length" [value]="doneCount()" [max]="c.steps.length" />
 
           <div class="bench">
@@ -34,6 +34,7 @@ type Result = { ok: boolean } | null;
               <div class="editor__bar">
                 <button vkButton type="submit">Перевірити</button>
                 <button vkButton variant="ghost" type="button" (click)="showHint.set(true)">Підказка</button>
+                <button vkButton variant="ghost" type="button" (click)="restart(s.starter)">Почати спочатку</button>
               </div>
               <div class="result">
                 @if (result(); as r) {
@@ -94,6 +95,11 @@ export class LessonPage {
       const starter = this.step()?.starter ?? '';
       untracked(() => { this.answer.set(starter); this.showHint.set(false); this.result.set(null); });
     });
+  }
+
+  protected restart(starter: string): void {
+    this.answer.set(starter);
+    this.result.set(null);
   }
 
   protected check(): void {

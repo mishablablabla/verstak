@@ -27,6 +27,9 @@ p { margin: 0 0 var(--vk-space-4); max-width: 68ch; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
 a:hover { color: var(--vk-accent); }
 
+/* Самостійні посилання (хлібні крихти, «усі →») мають зону дотику 44px */
+.vk-link { display: inline-flex; align-items: center; min-height: var(--vk-tap); }
+
 :focus-visible { outline: var(--vk-focus); outline-offset: var(--vk-focus-offset); }
 
 .vk-eyebrow {

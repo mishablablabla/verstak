@@ -11,7 +11,7 @@ import { BadgeComponent, ButtonComponent, ProgressComponent } from '../ui';
   template: `
     @if (course(); as c) {
       <div class="vk-container page">
-        <nav aria-label="Навігація хлібними крихтами" class="crumbs"><a routerLink="/kursy">← Каталог</a></nav>
+        <nav aria-label="Навігація хлібними крихтами" class="crumbs"><a class="vk-link" routerLink="/kursy">← Каталог</a></nav>
         <div class="layout">
           <div>
             <p class="vk-eyebrow">{{ c.hours }} год · {{ c.steps.length }} кроків</p>
@@ -45,7 +45,11 @@ import { BadgeComponent, ButtonComponent, ProgressComponent } from '../ui';
                 <a vkButton size="lg" class="wide" [routerLink]="['/kursy', c.slug, 'krok', next()]">Продовжити</a>
               } @else {
                 <button vkButton size="lg" class="wide" type="button" (click)="enroll(c.slug)">Записатися</button>
-                <p class="note">Реєстрація займе півхвилини.</p>
+                @if (c.price !== 'Безкоштовно') {
+                  <p class="note" data-testid="demo-note">Демо-версія: оплата не підключена, запис безкоштовний.</p>
+                } @else {
+                  <p class="note">Реєстрація займе півхвилини.</p>
+                }
               }
             </div>
           </aside>

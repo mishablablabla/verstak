@@ -30,7 +30,7 @@ import { ButtonComponent, CourseCardComponent } from '../ui';
     <section class="vk-container featured" aria-labelledby="feat-title">
       <div class="featured__head">
         <h2 id="feat-title">З чого почати</h2>
-        <a routerLink="/kursy">Усі практикуми →</a>
+        <a class="vk-link" routerLink="/kursy">Усі практикуми →</a>
       </div>
       <ul class="grid">
         @for (c of featured; track c.slug) {
